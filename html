@@ -1,0 +1,245 @@
+html = r'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Sri Sakthi Kitchen — Kongu-style homemade catering in Perundurai, Erode, Tamil Nadu.">
+<title>Sri Sakthi Kitchen | Kongu Catering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--black:#000000;--blue:#00A3FE;--pink:#FC1D95;--ivory:#f7f4ef;--ink:#17191c;--muted:#a8adb5;--panel:#101317;--line:rgba(255,255,255,.13);--header:rgba(0,0,0,.78)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--ivory);font-family:Inter,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
+.site-header{height:76px;position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,76px);background:var(--header);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.12em;font-size:12px}.brand-mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--pink));color:white;font-family:Georgia,serif;font-size:22px}.brand small{display:block;color:#b7bec7;font-size:9px;letter-spacing:.22em;margin-top:4px}
+.nav{display:flex;align-items:center;gap:28px;color:#d9dde2;font-size:12px}.nav a:hover{color:var(--blue)}.book-pill,.primary-btn{border:0;border-radius:999px;padding:13px 20px;background:var(--blue);color:#00111b;font-weight:800;cursor:pointer;box-shadow:0 0 24px #00a3fe33;transition:.2s}.book-pill:hover,.primary-btn:hover{transform:translateY(-2px);background:var(--pink);color:white}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:white;border-radius:50%;width:42px;height:42px}
+.hero{min-height:780px;height:100svh;max-height:1000px;position:relative;display:flex;align-items:center;padding:110px clamp(22px,8vw,130px) 80px;overflow:hidden;background:radial-gradient(ellipse at 70% 46%,#08243a 0%,#06121c 28%,#000 68%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;outline:none}.hero-copy{position:relative;z-index:3;max-width:520px;pointer-events:none}.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);font-weight:800}.hero h1{font:clamp(64px,10vw,130px)/.92 "DM Serif Display",Georgia,serif;margin:22px 0;color:#fff;letter-spacing:-.045em}.hero h1 span{color:var(--pink)}.hero-copy p{max-width:410px;color:#c4cbd2;font-size:15px;line-height:1.8}.hero-actions{display:flex;gap:12px;margin-top:28px;pointer-events:auto;flex-wrap:wrap}.secondary-btn{border:1px solid #ffffff42;border-radius:999px;padding:12px 18px;color:white;background:#ffffff0a;cursor:pointer}.secondary-btn:hover{border-color:var(--pink);color:var(--pink)}
+.scene-hint{position:absolute;z-index:4;right:5vw;bottom:30px;color:#b9c2ca;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.highlights{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}.highlight{background:#07090c;padding:28px clamp(18px,4vw,56px)}.highlight strong{display:block;color:var(--blue);font:28px "DM Serif Display",serif}.highlight span{font-size:10px;color:#aeb5bd;letter-spacing:.12em;text-transform:uppercase}
+.section{padding:110px clamp(22px,8vw,130px)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:40px}.section h2{font:clamp(42px,6vw,72px)/1 "DM Serif Display",Georgia,serif;margin:12px 0}.section-head p{max-width:380px;color:#aeb5bd;line-height:1.8;font-size:13px}.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.dish-card{min-height:210px;position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#121a22,#06080b);padding:20px;cursor:pointer;transition:.25s}.dish-card:hover{border-color:var(--blue);transform:translateY(-4px)}.dish-number{font-size:10px;color:var(--pink);letter-spacing:.18em}.dish-card h3{font:25px "DM Serif Display",Georgia,serif;margin:44px 0 8px}.dish-card p{font-size:11px;color:#aeb5bd;line-height:1.6;margin:0}.dish-orb{position:absolute;width:110px;height:110px;border-radius:50%;right:-18px;top:-25px;background:radial-gradient(circle at 35% 35%,#fff6d9,#d99a3c 36%,#68391d 70%,#20110c);box-shadow:0 15px 35px #0009;opacity:.8}
+.marquee{overflow:hidden;background:var(--blue);color:#00111b;padding:18px 0;white-space:nowrap;font:clamp(20px,3vw,34px) "DM Serif Display",Georgia,serif}.marquee-track{display:inline-block;min-width:200%;animation:marquee 25s linear infinite}.marquee span{padding:0 28px}@keyframes marquee{to{transform:translateX(-50%)}}
+.gallery{background:#07090c}.media-tools{display:flex;gap:10px;flex-wrap:wrap}.media-tools label,.media-tools button{border:1px solid var(--line);background:#111820;color:#e9edf1;border-radius:999px;padding:11px 15px;font-size:11px;cursor:pointer}.media-tools label:hover,.media-tools button:hover{border-color:var(--pink);color:var(--pink)}#visitorMedia{display:none}.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.media-frame{position:relative;aspect-ratio:4/3;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#18232d,#07090c)}.media-frame canvas,.media-frame img,.media-frame video{width:100%;height:100%;object-fit:cover;display:block}.media-frame figcaption{position:absolute;left:14px;bottom:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 2px 8px #000}
+.contact{background:linear-gradient(130deg,#080b10,#061a29);display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.contact p{color:#b9c2ca;line-height:1.8;font-size:14px}.contact-card{border:1px solid var(--line);border-radius:20px;padding:28px;background:#0008}.contact-card strong{display:block;font:30px "DM Serif Display",serif;margin-bottom:10px}.contact-card a{color:var(--blue)}
+footer{padding:34px clamp(22px,8vw,130px);background:#000;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#8e98a2;font-size:11px}footer b{color:white}
+.detail-card{position:fixed;z-index:30;right:20px;bottom:20px;width:min(330px,calc(100vw - 40px));padding:22px;border:1px solid #ffffff30;border-radius:18px;background:#080d13ed;backdrop-filter:blur(20px);box-shadow:0 20px 70px #0009;transform:translateY(130%);transition:transform .35s}.detail-card.open{transform:translateY(0)}.detail-card h3{font:27px "DM Serif Display",serif;margin:8px 0}.detail-card p{color:#b9c2ca;font-size:12px;line-height:1.7}.detail-close{float:right;border:0;background:none;color:white;font-size:22px;cursor:pointer}
+.no-webgl{position:absolute;z-index:2;right:7%;top:24%;width:min(380px,38vw);border:1px solid var(--line);border-radius:50%;aspect-ratio:1;background:radial-gradient(circle at 40% 35%,#28485b,#0a1923 55%,#000 75%);display:grid;place-items:center;text-align:center;color:#dce6ed;padding:40px}.no-webgl b{font:30px "DM Serif Display",serif}.no-webgl span{font-size:11px;color:#aeb5bd}
+@media(max-width:800px){.nav{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:#000f;flex-direction:column;align-items:flex-start}.nav.show{display:flex}.menu-btn{display:block}.site-header>.book-pill{display:none}.hero{min-height:740px;align-items:flex-start;padding-top:145px}.hero-copy{max-width:95%}.hero h1{font-size:clamp(62px,16vw,100px)}.no-webgl{top:auto;right:5%;bottom:6%;width:48vw}.highlights{grid-template-columns:repeat(2,1fr)}.menu-grid{grid-template-columns:repeat(2,1fr)}.section{padding-block:75px}.section-head{display:block}.media-grid{grid-template-columns:repeat(2,1fr)}.contact{grid-template-columns:1fr;gap:20px}footer{flex-direction:column}}
+@media(max-width:420px){.hero{min-height:700px}.hero-copy p{font-size:13px}.menu-grid{gap:9px}.dish-card{padding:14px;min-height:190px}.dish-card h3{font-size:21px}.dish-orb{width:82px;height:82px}.media-grid{gap:9px}.media-frame{border-radius:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#home"><span class="brand-mark">S</span><span>SRI SAKTHI<small>KITCHEN · KONGU FLAVOURS</small></span></a>
+  <nav class="nav" id="nav"><a href="#home">Home</a><a href="#menu">Our Foods</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+  <a class="book-pill" href="#contact">Book Now ↗</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <canvas id="scene" aria-label="Interactive 3D Kongu-style meal scene"></canvas>
+  <div class="no-webgl" id="fallback" hidden><div><b>Kongu warmth, served fresh.</b><br><span>Explore our traditional menu below.</span></div></div>
+  <div class="hero-copy">
+    <div class="eyebrow">Homemade · Traditional · Made with care</div>
+    <h1>Vanakkam<span>!</span></h1>
+    <p>Discover the comforting flavours of Kongu Nadu. Thoughtfully prepared homemade food and catering for family celebrations, corporate gatherings and every special occasion.</p>
+    <div class="hero-actions"><a class="primary-btn" href="#contact">Plan your event ↗</a><a class="secondary-btn" href="#menu">Explore our menu</a></div>
+  </div>
+  <div class="scene-hint">Tap the brass dome · drag to explore</div>
+</section>
+
+<div class="highlights">
+  <div class="highlight"><strong>01</strong><span>Kongu-style flavours</span></div>
+  <div class="highlight"><strong>Fresh</strong><span>Prepared with care</span></div>
+  <div class="highlight"><strong>Every</strong><span>Celebration catered</span></div>
+  <div class="highlight"><strong>Local</strong><span>Perundurai · Erode</span></div>
+</div>
+
+<section class="section" id="menu">
+  <div class="section-head"><div><div class="eyebrow">From our kitchen</div><h2>Signature dishes</h2></div><p>Rooted in Kongu food traditions, each dish brings familiar ingredients and homely flavours to your table. Tap a dish in the 3D scene or choose below.</p></div>
+  <div class="menu-grid" id="dishGrid">
+    <article class="dish-card" data-dish="Ragi Kali"><i class="dish-orb"></i><span class="dish-number">01 / TRADITIONAL</span><h3>Ragi Kali</h3><p>Wholesome finger millet comfort food.</p></article>
+    <article class="dish-card" data-dish="Arisi Paruppu Sadam"><i class="dish-orb"></i><span class="dish-number">02 / HOUSE SPECIAL</span><h3>Arisi Paruppu Sadam</h3><p>A beloved rice and lentil classic.</p></article>
+    <article class="dish-card" data-dish="Paruppu Urundai Kuzhambu"><i class="dish-orb"></i><span class="dish-number">03 / KONGU CLASSIC</span><h3>Paruppu Urundai Kuzhambu</h3><p>Lentil dumplings in a homestyle gravy.</p></article>
+    <article class="dish-card" data-dish="Kambu Koozh"><i class="dish-orb"></i><span class="dish-number">04 / COUNTRY FARE</span><h3>Kambu Koozh</h3><p>Traditional pearl millet porridge.</p></article>
+    <article class="dish-card" data-dish="Kuzhi Paniyaram"><i class="dish-orb"></i><span class="dish-number">05 / SNACK</span><h3>Kuzhi Paniyaram</h3><p>Golden, soft-centred savoury bites.</p></article>
+    <article class="dish-card" data-dish="Vazhaipoo Vadai"><i class="dish-orb"></i><span class="dish-number">06 / SNACK</span><h3>Vazhaipoo Vadai</h3><p>Crisp banana-blossom fritters.</p></article>
+    <article class="dish-card" data-dish="Ellu Urundai"><i class="dish-orb"></i><span class="dish-number">07 / SWEET</span><h3>Ellu Urundai</h3><p>Sesame and jaggery sweet bites.</p></article>
+    <article class="dish-card" data-dish="Thenkuzhal Murukku"><i class="dish-orb"></i><span class="dish-number">08 / CRUNCHY</span><h3>Thenkuzhal Murukku</h3><p>Light, crisp traditional murukku.</p></article>
+  </div>
+</section>
+
+<div class="marquee"><div class="marquee-track"><span>HOMEMADE KONGU FLAVOURS ✳ FAMILY CELEBRATIONS ✳ CORPORATE EVENTS ✳ BIRTHDAY FUNCTIONS ✳</span><span>HOMEMADE KONGU FLAVOURS ✳ FAMILY CELEBRATIONS ✳ CORPORATE EVENTS ✳ BIRTHDAY FUNCTIONS ✳</span></div></div>
+
+<section class="section gallery" id="gallery">
+  <div class="section-head"><div><div class="eyebrow">A taste of our table</div><h2>Food & moments</h2></div><div class="media-tools"><label for="visitorMedia">Add your photo/video</label><input id="visitorMedia" type="file" accept="image/*,video/*"><button id="themeToggle" type="button">Switch theme</button></div></div>
+  <div class="media-grid" id="mediaGrid">
+    <figure class="media-frame"><canvas class="food-art" data-food="Ragi Kali"></canvas><figcaption>Ragi Kali</figcaption></figure>
+    <figure class="media-frame"><canvas class="food-art" data-food="Arisi Paruppu Sadam"></canvas><figcaption>Arisi Paruppu Sadam</figcaption></figure>
+    <figure class="media-frame"><canvas class="food-art" data-food="Paruppu Urundai Kuzhambu"></canvas><figcaption>Paruppu Urundai Kuzhambu</figcaption></figure>
+    <figure class="media-frame"><canvas class="food-art" data-food="Kambu Koozh"></canvas><figcaption>Kambu Koozh</figcaption></figure>
+    <figure class="media-frame"><canvas class="food-art" data-food="Kuzhi Paniyaram"></canvas><figcaption>Kuzhi Paniyaram</figcaption></figure>
+    <figure class="media-frame" id="videoFrame"><canvas class="food-art" data-food="Vazhaipoo Vadai"></canvas><figcaption>Kitchen moments · Add your media</figcaption></figure>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div><div class="eyebrow">Let’s make it memorable</div><h2>Gather around<br>good food.</h2><p>Planning a family function, birthday celebration, corporate event or special gathering? Tell us about your occasion and we’ll help you plan the food.</p><a class="primary-btn" href="https://wa.me/?text=Vanakkam%20Sri%20Sakthi%20Kitchen%2C%20I%20would%20like%20to%20enquire%20about%20food%20catering." target="_blank" rel="noopener">Enquire on WhatsApp ↗</a></div>
+  <div class="contact-card"><strong>Sri Sakthi Kitchen</strong><p>Kongu-style homemade food & catering</p><p><b>Location</b><br>Perundurai, Erode, Tamil Nadu</p><p><a href="https://maps.app.goo.gl/TNy22cBLxWBtxN8M7" target="_blank" rel="noopener">View location on Google Maps ↗</a></p><p>For lunch orders, family functions, birthdays and corporate events.</p></div>
+</section>
+</main>
+<footer><span>© <span id="year"></span> <b>Sri Sakthi Kitchen</b>. Made with care.</span><span>Perundurai · Erode · Tamil Nadu</span></footer>
+
+<aside class="detail-card" id="detailCard" aria-live="polite"><button class="detail-close" id="detailClose" aria-label="Close details">×</button><div class="eyebrow">From our Kongu menu</div><h3 id="detailTitle">Ragi Kali</h3><p id="detailText">A traditional favourite, made with care.</p><a class="primary-btn" id="detailEnquire" href="#contact">Enquire about this dish ↗</a></aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/128/three.min.js"></script>
+<script>
+(() => {
+'use strict';
+const $=s=>document.querySelector(s), reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#year').textContent=new Date().getFullYear();
+$('#menuBtn').addEventListener('click',()=>$('#nav').classList.toggle('show'));
+$('#nav').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('show')));
+
+const descriptions={
+'Ragi Kali':'A wholesome Kongu staple made with finger millet, traditionally served with a savoury accompaniment.',
+'Arisi Paruppu Sadam':'A comforting rice and lentil preparation known for its homely Kongu flavour.',
+'Paruppu Urundai Kuzhambu':'Steamed lentil dumplings served in a tangy, aromatic traditional gravy.',
+'Kambu Koozh':'A cooling traditional preparation made with pearl millet.',
+'Kuzhi Paniyaram':'Golden savoury bites with a soft centre, perfect for sharing.',
+'Vazhaipoo Vadai':'Crisp fritters prepared with banana blossom and a traditional spice mix.',
+'Ellu Urundai':'Sesame and jaggery rolled into a simple, traditional sweet.',
+'Thenkuzhal Murukku':'A delicate, crunchy rice-and-lentil flour snack.'
+};
+function showDish(name){$('#detailTitle').textContent=name;$('#detailText').textContent=descriptions[name]||'A traditional favourite from our kitchen.';$('#detailCard').classList.add('open');}
+function closeDish(){$('#detailCard').classList.remove('open');}
+$('#detailClose').addEventListener('click',closeDish);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDish();});
+document.querySelectorAll('.dish-card').forEach(c=>c.addEventListener('click',()=>showDish(c.dataset.dish)));
+
+function drawFoodCanvas(canvas,index){
+ const ctx=canvas.getContext('2d'),w=canvas.width=600,h=canvas.height=440;
+ const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#183247');bg.addColorStop(1,'#05080c');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const cx=300,cy=220;ctx.save();ctx.translate(cx,cy);
+ ctx.fillStyle='#10151a';ctx.beginPath();ctx.ellipse(0,80,205,90,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#d6d0c1';ctx.beginPath();ctx.ellipse(0,55,190,82,0,0,Math.PI*2);ctx.fill();
+ const colors=['#80512d','#d9b66b','#b96a31','#b7a36b','#d59b43','#a85a2d','#b99a50','#e1c58a'];
+ for(let i=0;i<30;i++){let a=i*2.399,r=10+Math.sqrt(i/30)*105;ctx.fillStyle=colors[index%colors.length];ctx.beginPath();ctx.ellipse(Math.cos(a)*r*.9,Math.sin(a)*r*.45,12+(i%4)*4,8+(i%3)*3,a,0,Math.PI*2);ctx.fill();}
+ ctx.restore();
+}
+document.querySelectorAll('.food-art').forEach((c,i)=>drawFoodCanvas(c,i));
+
+$('#themeToggle').addEventListener('click',()=>{
+ const root=document.documentElement,light=root.dataset.theme!=='light';
+ root.dataset.theme=light?'light':'dark';
+ if(light){root.style.setProperty('--black','#f4f6f8');root.style.setProperty('--ivory','#111820');root.style.setProperty('--panel','#ffffff');root.style.setProperty('--line','rgba(0,0,0,.14)');root.style.setProperty('--header','rgba(245,247,249,.86)');document.querySelectorAll('.highlight,.dish-card,.gallery').forEach(e=>e.style.color='#111820');}
+ else{root.style.setProperty('--black','#000000');root.style.setProperty('--ivory','#f7f4ef');root.style.setProperty('--panel','#101317');root.style.setProperty('--line','rgba(255,255,255,.13)');root.style.setProperty('--header','rgba(0,0,0,.78)');document.querySelectorAll('.highlight,.dish-card,.gallery').forEach(e=>e.style.color='');}
+});
+$('#visitorMedia').addEventListener('change',e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ const frame=$('#videoFrame');frame.querySelector('canvas')?.remove();frame.querySelector('img,video')?.remove();
+ const url=URL.createObjectURL(file),el=document.createElement(file.type.startsWith('video/')?'video':'img');
+ el.src=url;if(el.tagName==='VIDEO'){el.autoplay=true;el.loop=true;el.muted=true;el.playsInline=true;el.controls=true;}
+ el.alt='Visitor supplied kitchen media';frame.prepend(el);
+ frame.querySelector('figcaption').textContent='Your uploaded media';
+});
+
+if(!window.THREE){$('#fallback').hidden=false;return;}
+let renderer,scene,camera,root,leafGroup,dome,domePivot,foodObjects=[],pickables=[],raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),dragging=false,downX=0,lastX=0,velocity=0,selected=null,scrollTarget=0,scrollSmooth=0,clock=new THREE.Clock();
+const canvas=$('#scene');
+try{
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+ renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+ scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x02070d,.045);
+ camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,3.1,10);
+ scene.add(new THREE.HemisphereLight(0xb8e4ff,0x25140c,1.05));
+ const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(-4,8,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-8;scene.add(key);
+ const fill=new THREE.PointLight(0x00a3fe,1.7,14);fill.position.set(4,2,2);scene.add(fill);
+ const pink=new THREE.PointLight(0xfc1d95,1.2,12);pink.position.set(-4,1,-3);scene.add(pink);
+ // PMREM environment generated from a compact procedural environment scene.
+ const pmrem=new THREE.PMREMGenerator(renderer);const envScene=new THREE.Scene();envScene.background=new THREE.Color(0x172b3b);
+ const envLight=new THREE.Mesh(new THREE.SphereGeometry(5,16,12),new THREE.MeshBasicMaterial({color:0x30495c,side:THREE.BackSide}));envScene.add(envLight);
+ const envTex=pmrem.fromScene(envScene,.04).texture;scene.environment=envTex;pmrem.dispose();
+ root=new THREE.Group();scene.add(root);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.28}));ground.rotation.x=-Math.PI/2;ground.position.y=-.62;ground.receiveShadow=true;scene.add(ground);
+ const plate=new THREE.Mesh(new THREE.CylinderGeometry(2.55,2.42,.13,96),new THREE.MeshStandardMaterial({color:0x18232b,metalness:.55,roughness:.27,envMapIntensity:.8}));plate.position.y=-.48;plate.receiveShadow=true;root.add(plate);
+ // Banana leaf with central midrib and fine curved veins.
+ leafGroup=new THREE.Group();leafGroup.position.set(0,-.34,0);root.add(leafGroup);
+ const leafMat=new THREE.MeshStandardMaterial({color:0x176b3b,roughness:.68,side:THREE.DoubleSide});
+ const leafShape=new THREE.Shape();leafShape.moveTo(-2.3,0);leafShape.quadraticCurveTo(-1.1,1.45,0,1.62);leafShape.quadraticCurveTo(1.1,1.45,2.3,0);leafShape.quadraticCurveTo(0,-.25,-2.3,0);
+ const leafGeo=new THREE.ShapeGeometry(leafShape,40);const leaf=new THREE.Mesh(leafGeo,leafMat);leaf.rotation.x=-Math.PI/2;leaf.position.y=.03;leaf.scale.set(1,.92,1);leaf.receiveShadow=true;leafGroup.add(leaf);
+ const ribMat=new THREE.MeshStandardMaterial({color:0x9cce73,roughness:.55});
+ const rib=new THREE.Mesh(new THREE.CylinderGeometry(.025,.04,4.5,10),ribMat);rib.rotation.z=Math.PI/2;rib.position.set(0,.055,0);leafGroup.add(rib);
+ for(let s of [-1,1])for(let i=1;i<=9;i++){let x=s*(i*.19),len=1.45-i*.075;const pts=[new THREE.Vector3(x,.06,0),new THREE.Vector3(x+s*.25,.06,len*.45),new THREE.Vector3(x+s*.48,.06,len)];const curve=new THREE.CatmullRomCurve3(pts);leafGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve,12,.009,5,false),ribMat));}
+ // Rice and dal mound.
+ const riceMat=new THREE.MeshStandardMaterial({color:0xf0e2bd,roughness:.9});const mound=new THREE.Mesh(new THREE.SphereGeometry(.82,36,24),riceMat);mound.scale.set(1,.62,.8);mound.position.set(0,.38,0);mound.castShadow=true;root.add(mound);
+ for(let i=0;i<90;i++){const g=new THREE.SphereGeometry(.035+Math.random()*.025,7,6),m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:i%5?0xf4e9d2:0xd5b36c,roughness:1}));let a=Math.random()*Math.PI*2,r=Math.random()*.72;m.position.set(Math.cos(a)*r,.38+Math.random()*.35,Math.sin(a)*r*.7);m.scale.y=.45;m.castShadow=true;root.add(m);}
+ // Brass dome, pivoted so tapping opens it.
+ domePivot=new THREE.Group();domePivot.position.set(0,.65,0);root.add(domePivot);
+ const brass=new THREE.MeshStandardMaterial({color:0xc59a45,metalness:.82,roughness:.22,envMapIntensity:1.2});
+ dome=new THREE.Mesh(new THREE.SphereGeometry(.98,48,32,0,Math.PI*2,0,Math.PI/2),brass);dome.scale.set(1.12,.9,1.12);dome.position.y=.05;dome.castShadow=true;domePivot.add(dome);
+ const knob=new THREE.Mesh(new THREE.SphereGeometry(.13,20,16),brass);knob.position.y=.94;domePivot.add(knob);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(1.08,.045,10,64),brass);rim.rotation.x=Math.PI/2;rim.position.y=.06;domePivot.add(rim);
+ dome.userData={type:'dome'};pickables.push(dome,knob);
+ // Eight stylised procedural dish miniatures arranged around leaf.
+ const dishNames=Object.keys(descriptions),dishColors=[0x8a5a36,0xe2c17d,0x9d572e,0xc4ae79,0xdca14c,0xa85c2e,0xc4a14d,0xe6d4a0];
+ const dishGeo=new THREE.SphereGeometry(.34,24,18);
+ dishNames.forEach((name,i)=>{
+   const angle=i*Math.PI/4,group=new THREE.Group();group.position.set(Math.cos(angle)*1.8,.06,Math.sin(angle)*1.25);group.scale.setScalar(.001);group.userData={type:'dish',name,index:i};
+   const bowl=new THREE.Mesh(new THREE.CylinderGeometry(.32,.24,.12,32),new THREE.MeshStandardMaterial({color:0x26323a,metalness:.3,roughness:.4}));bowl.position.y=.02;bowl.castShadow=true;group.add(bowl);
+   const food=new THREE.Mesh(dishGeo,new THREE.MeshStandardMaterial({color:dishColors[i],roughness:.82,metalness:.02}));food.scale.set(1,.48,1);food.position.y=.19;food.castShadow=true;group.add(food);
+   for(let j=0;j<7;j++){let bit=new THREE.Mesh(new THREE.SphereGeometry(.055,8,7),new THREE.MeshStandardMaterial({color:j%2?0xf0d18a:0x4f8b45,roughness:.9}));let a=j*2.4;bit.position.set(Math.cos(a)*(.12+(j%3)*.04),.25,Math.sin(a)*(.12+(j%3)*.04));group.add(bit);}
+   root.add(group);foodObjects.push(group);pickables.push(food);
+   food.userData={type:'dish',name,index:i,parent:group};
+ });
+ // Decorative spread rings.
+ const rings=[];for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.8+i*.22,.008,6,120),new THREE.MeshBasicMaterial({color:i===1?0xfc1d95:0x00a3fe,transparent:true,opacity:.4}));ring.rotation.x=Math.PI/2;ring.position.y=-.37+i*.015;root.add(ring);rings.push(ring);}
+ // Camera spline and scroll staging.
+ const cameraPoints=[new THREE.Vector3(0,3.1,10),new THREE.Vector3(4,2.7,7),new THREE.Vector3(-4,3.4,6),new THREE.Vector3(0,4.5,8)];
+ const cameraCurve=new THREE.CatmullRomCurve3(cameraPoints);
+ function resize(){const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ window.addEventListener('resize',resize);resize();
+ function setPointer(e){const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;}
+ function haptic(){if(navigator.vibrate)navigator.vibrate(12);}
+ function pick(e){setPointer(e);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(pickables,true);if(!hits.length)return;let obj=hits[0].object;while(obj&&!obj.userData.type)obj=obj.parent;if(!obj)return;haptic();if(obj.userData.type==='dome'){domePivot.userData.open=!domePivot.userData.open;}else if(obj.userData.type==='dish'){selected=obj.userData.parent||obj;showDish(obj.userData.name);}}
+ canvas.addEventListener('pointerdown',e=>{dragging=true;downX=lastX=e.clientX;canvas.setPointerCapture(e.pointerId);});
+ canvas.addEventListener('pointermove',e=>{if(dragging){const dx=e.clientX-lastX;velocity=dx*.004;root.rotation.y+=velocity;lastX=e.clientX;}else{setPointer(e);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(pickables,true);canvas.style.cursor=hits.length?'pointer':'grab';}});
+ canvas.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;if(Math.abs(e.clientX-downX)<8)pick(e);});
+ canvas.addEventListener('pointercancel',()=>dragging=false);
+ // Real controls for every key 3D action.
+ const controls=document.createElement('div');controls.style.cssText='position:absolute;z-index:5;right:clamp(18px,5vw,70px);top:105px;display:flex;gap:8px;flex-wrap:wrap;max-width:230px;justify-content:flex-end';
+ controls.innerHTML='<button type="button" class="secondary-btn" id="domeAction">Open / close dome</button><button type="button" class="secondary-btn" id="spinAction">Spin scene</button><button type="button" class="secondary-btn" id="resetAction">Reset view</button>';
+ $('.hero').appendChild(controls);
+ $('#domeAction').addEventListener('click',()=>{domePivot.userData.open=!domePivot.userData.open;haptic();});
+ $('#spinAction').addEventListener('click',()=>{velocity+=.12;haptic();});
+ $('#resetAction').addEventListener('click',()=>{root.rotation.y=0;camera.position.copy(cameraPoints[0]);camera.lookAt(0,0,0);haptic();});
+ const scrollHandler=()=>{scrollTarget=Math.min(1,window.scrollY/Math.max(1,document.body.scrollHeight-window.innerHeight));};window.addEventListener('scroll',scrollHandler,{passive:true});scrollHandler();
+ const clockStart=clock.getElapsedTime();
+ function animate(){
+   requestAnimationFrame(animate);const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),.04);
+   scrollSmooth+=(scrollTarget-scrollSmooth)*.035;
+   const cp=cameraCurve.getPoint(Math.min(.999,scrollSmooth));camera.position.lerp(cp,.025);camera.lookAt(0,.05,0);
+   domePivot.rotation.x+=(domePivot.userData.open?-.95:0-domePivot.rotation.x)*.12;
+   domePivot.position.y+=(domePivot.userData.open?1.6:.65-domePivot.position.y)*.12;
+   foodObjects.forEach((g,i)=>{const reveal=Math.max(0,Math.min(1,(t-1-i*.13)/.7));const target=.82*reveal;g.scale.lerp(new THREE.Vector3(target,target,target),.08);g.position.y=.06+Math.sin(t*1.5+i)*.025;});
+   rings.forEach((r,i)=>{const spread=1+scrollSmooth*1.4+i*.15;r.scale.setScalar(spread);r.material.opacity=.35*(1-scrollSmooth*.45);});
+   if(!dragging){root.rotation.y+=velocity;velocity*=.94;}else velocity*=.98;
+   if(selected){selected.position.lerp(new THREE.Vector3(0,1.4,2),.08);selected.scale.lerp(new THREE.Vector3(1.45,1.45,1.45),.08);}
+   renderer.render(scene,camera);
+ }
+ animate();
+}catch(err){console.warn('3D scene unavailable:',err);$('#fallback').hidden=false;canvas.style.display='none';}
+})();
+</script>
+</body>
+</html>'''
+path = "/mnt/data/sri-sakthi-kitchen-black-blue-pink.html"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(html)
+print(path, len(html), os.path.getsize(path))
